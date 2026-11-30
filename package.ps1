@@ -1,0 +1,96 @@
+[CmdletBinding()]
+param(
+    [switch]$SkipBuild,
+    [switch]$Installer
+)
+
+$ErrorActionPreference = "Stop"
+$root = $PSScriptRoot
+$buildDir = Join-Path $root "build"
+
+function Find-CMake {
+    $command = Get-Command cmake -ErrorAction SilentlyContinue
+    if ($command) { return $command.Source }
+
+    $vsCMake = Get-ChildItem "C:\Program Files\Microsoft Visual Studio\2022\*\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -ErrorAction SilentlyContinue
+
+    if (-not $vsCMake) {
+        $vsCMake = Get-ChildItem "C:\Program Files (x86)\Microsoft Visual Studio\2022\*\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -ErrorAction SilentlyContinue
+    }
+
+    $vsCMake = $vsCMake | Select-Object -First 1
+    if ($vsCMake) { return $vsCMake.FullName }
+
+    throw "CMake was not found."
+}
+
+$cmake = Find-CMake
+
+$versionMatch = Select-String -Path (Join-Path $root "CMakeLists.txt") -Pattern 'project\(SIMULACRA VERSION ([0-9.]+)' | Select-Object -First 1
+$version = if ($versionMatch) { $versionMatch.Matches[0].Groups[1].Value } else { "0.0.0" }
+
+if (-not $SkipBuild) {
+    Write-Host "Building SIMULACRA $version..."
+    & $cmake --build $buildDir --config Release --target SIMULACRA_VST3 SIMULACRA_Standalone -- /m
+    if ($LASTEXITCODE -ne 0) { throw "Build failed." }
+}
+
+$vst3 = Join-Path $buildDir "SIMULACRA_artefacts\Release\VST3\SIMULACRA.vst3"
+$standalone = Join-Path $buildDir "SIMULACRA_artefacts\Release\Standalone\SIMULACRA.exe"
+
+if (-not (Test-Path $vst3)) { throw "VST3 not found: $vst3" }
+if (-not (Test-Path $standalone)) { throw "Standalone not found: $standalone" }
+
+$packageName = "SIMULACRA_${version}_Windows_x64"
+$distDir = Join-Path $root "dist\$packageName"
+
+if (Test-Path $distDir) { Remove-Item -Recurse -Force $distDir }
+New-Item -ItemType Directory -Force -Path $distDir | Out-Null
+
+Write-Host "Assembling $packageName..."
+Copy-Item $vst3 (Join-Path $distDir "SIMULACRA.vst3") -Recurse
+Copy-Item $standalone (Join-Path $distDir "SIMULACRA.exe")
+Copy-Item (Join-Path $root "README.md") (Join-Path $distDir "README.md")
+New-Item -ItemType Directory -Force -Path (Join-Path $distDir "docs") | Out-Null
+Copy-Item (Join-Path $root "docs\MANUAL.md") (Join-Path $distDir "docs\MANUAL.md")
+
+foreach ($image in @("spectral_view.png", "engine_view.png", "morph_view.png")) {
+    $source = Join-Path $root "docs\$image"
+    if (Test-Path $source) { Copy-Item $source (Join-Path $distDir "docs\$image") }
+}
+
+$zipPath = Join-Path $root "dist\$packageName.zip"
+if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
+Compress-Archive -Path (Join-Path $distDir "*") -DestinationPath $zipPath -CompressionLevel Optimal
+
+Write-Host "Package: $zipPath"
+
+if ($Installer) {
+    $iscc = Get-Command iscc -ErrorAction SilentlyContinue
+
+    if (-not $iscc) {
+        $candidates = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+        )
+
+        foreach ($candidate in $candidates) {
+            if (Test-Path $candidate) { $iscc = Get-Item $candidate; break }
+        }
+    }
+
+    if ($iscc) {
+        Write-Host "Compiling installer..."
+        & $iscc.Source (Join-Path $root "installer\SIMULACRA.iss")
+        if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed." }
+        Write-Host "Installer written to dist."
+    }
+    else {
+        Write-Warning "Inno Setup (ISCC.exe) not found. Install Inno Setup 6 to build SIMULACRA_Setup.exe."
+    }
+}
+
+Write-Host ""
+Write-Host "Done."
+Write-Host "  Folder: $distDir"
+Write-Host "  Zip:    $zipPath"
