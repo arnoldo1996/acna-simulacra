@@ -35,8 +35,8 @@ if (-not $SkipBuild) {
     if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 }
 
-$vst3 = Join-Path $buildDir "SIMULACRA_artefacts\Release\VST3\SIMULACRA.vst3"
-$standalone = Join-Path $buildDir "SIMULACRA_artefacts\Release\Standalone\SIMULACRA.exe"
+$vst3 = Join-Path $buildDir "SIMULACRA_artefacts\Release\VST3\ACNA SIMULACRA.vst3"
+$standalone = Join-Path $buildDir "SIMULACRA_artefacts\Release\Standalone\ACNA SIMULACRA.exe"
 
 if (-not (Test-Path $vst3)) { throw "VST3 not found: $vst3" }
 if (-not (Test-Path $standalone)) { throw "Standalone not found: $standalone" }
@@ -48,8 +48,8 @@ if (Test-Path $distDir) { Remove-Item -Recurse -Force $distDir }
 New-Item -ItemType Directory -Force -Path $distDir | Out-Null
 
 Write-Host "Assembling $packageName..."
-Copy-Item $vst3 (Join-Path $distDir "SIMULACRA.vst3") -Recurse
-Copy-Item $standalone (Join-Path $distDir "SIMULACRA.exe")
+Copy-Item $vst3 (Join-Path $distDir "ACNA SIMULACRA.vst3") -Recurse
+Copy-Item $standalone (Join-Path $distDir "ACNA SIMULACRA.exe")
 Copy-Item (Join-Path $root "README.md") (Join-Path $distDir "README.md")
 New-Item -ItemType Directory -Force -Path (Join-Path $distDir "docs") | Out-Null
 Copy-Item (Join-Path $root "docs\MANUAL.md") (Join-Path $distDir "docs\MANUAL.md")

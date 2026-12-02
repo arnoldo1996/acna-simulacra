@@ -1,4 +1,4 @@
-#include "PluginEditor.h"
+﻿#include "PluginEditor.h"
 
 #include "PluginProcessor.h"
 
@@ -24,6 +24,16 @@ SimulacraAudioProcessorEditor::~SimulacraAudioProcessorEditor()
     setLookAndFeel (nullptr);
 }
 
+bool SimulacraAudioProcessorEditor::keyPressed (const juce::KeyPress& key)
+{
+    if (acna::brandtheme::handleThemeKey (key))
+    {
+        repaint();
+        return true;
+    }
+    return false;
+}
+
 void SimulacraAudioProcessorEditor::paint (juce::Graphics& g)
 {
     g.fillAll (simulacra::theme::background);
@@ -38,3 +48,4 @@ void SimulacraAudioProcessorEditor::showView (int view)
 {
     main.showView (view);
 }
+

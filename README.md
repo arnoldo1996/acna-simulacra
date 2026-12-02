@@ -1,6 +1,6 @@
-# SIMULACRA
+# ACNA SIMULACRA
 
-**ACNA AUDIO / Spectral Identity Engine / V0.3**
+**ACNA Audio / Spectral Identity Engine / V0.3**
 
 A hybrid STFT + additive resynthesis audio effect: deconstruct, analyse, reconstruct, manipulate, morph.
 

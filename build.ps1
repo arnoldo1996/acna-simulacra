@@ -45,7 +45,7 @@ if ($projectVersion -ne "" -and $projectVersion -ne $previousVersion) {
     Write-Host "Project version is $projectVersion (was '$previousVersion'): forcing VST3 wrapper rebuild."
     Get-ChildItem (Join-Path $buildDir "SIMULACRA_VST3.dir") -Recurse -Filter "juce_audio_plugin_client_VST3.obj" -ErrorAction SilentlyContinue |
         Remove-Item -Force
-    Remove-Item (Join-Path $buildDir "SIMULACRA_artefacts\Release\VST3\SIMULACRA.vst3\Contents\Resources\moduleinfo.json") -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $buildDir "SIMULACRA_artefacts\Release\VST3\ACNA SIMULACRA.vst3\Contents\Resources\moduleinfo.json") -Force -ErrorAction SilentlyContinue
 }
 
 Write-Host "Building VST3 and Standalone..."
@@ -77,13 +77,13 @@ if (-not $SkipTests) {
 
     Write-Host "Running VST3 host validation..."
     & (Join-Path $buildDir "SIMULACRA_VST3_HOST_TEST_artefacts\Release\SIMULACRA_VST3_HOST_TEST.exe") `
-        (Join-Path $buildDir "SIMULACRA_artefacts\Release\VST3\SIMULACRA.vst3")
+        (Join-Path $buildDir "SIMULACRA_artefacts\Release\VST3\ACNA SIMULACRA.vst3")
     if ($LASTEXITCODE -ne 0) { throw "VST3 host validation failed." }
 }
 
 Write-Host ""
 Write-Host "Build complete."
-Write-Host "  VST3:       $(Join-Path $buildDir 'SIMULACRA_artefacts\Release\VST3\SIMULACRA.vst3')"
-Write-Host "  Installed:  C:\Program Files\Common Files\VST3\SIMULACRA.vst3"
-Write-Host "  Standalone: $(Join-Path $buildDir 'SIMULACRA_artefacts\Release\Standalone\SIMULACRA.exe')"
+Write-Host "  VST3:       $(Join-Path $buildDir 'SIMULACRA_artefacts\Release\VST3\ACNA SIMULACRA.vst3')"
+Write-Host "  Installed:  C:\Program Files\Common Files\VST3\ACNA SIMULACRA.vst3"
+Write-Host "  Standalone: $(Join-Path $buildDir 'SIMULACRA_artefacts\Release\Standalone\ACNA SIMULACRA.exe')"
 Write-Host "  UI:         $(Join-Path $buildDir 'ui')"

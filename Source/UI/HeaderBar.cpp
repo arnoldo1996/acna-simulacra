@@ -1,5 +1,6 @@
 #include "HeaderBar.h"
 
+#include "AcnaBrand.h"
 #include "PluginProcessor.h"
 #include "SimulacraTheme.h"
 
@@ -123,19 +124,16 @@ void HeaderBar::paint (juce::Graphics& g)
     g.drawHorizontalLine (getHeight() - 1, 0.0f, (float) getWidth());
 
     const auto logoArea = juce::Rectangle<float> (14.0f, 16.0f, 34.0f, 42.0f);
-    theme::drawLogo (g, logoArea, accent);
+    acna::brand::drawMark (g, logoArea, text, accent);
 
     g.setFont (theme::sans (23.0f, true));
     g.setColour (text);
-    g.drawText ("SIMULACRA", juce::Rectangle<float> (58.0f, 12.0f, 240.0f, 26.0f),
+    g.drawText ("ACNA SIMULACRA", juce::Rectangle<float> (58.0f, 12.0f, 300.0f, 26.0f),
                 juce::Justification::centredLeft, false);
 
     g.setFont (theme::mono (8.0f, true));
-    g.setColour (accent);
-    g.drawText ("ACNA AUDIO", juce::Rectangle<float> (59.0f, 36.0f, 120.0f, 12.0f),
-                juce::Justification::centredLeft, false);
     g.setColour (muted);
-    g.drawText ("SPECTRAL IDENTITY ENGINE  /  V0.3", juce::Rectangle<float> (133.0f, 36.0f, 220.0f, 12.0f),
+    g.drawText ("SPECTRAL IDENTITY ENGINE  /  V0.3", juce::Rectangle<float> (59.0f, 36.0f, 260.0f, 12.0f),
                 juce::Justification::centredLeft, false);
 
     g.setFont (theme::mono (7.5f));

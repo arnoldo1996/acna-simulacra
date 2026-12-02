@@ -1,20 +1,21 @@
-#pragma once
+﻿#pragma once
 
 #include <juce_gui_basics/juce_gui_basics.h>
+#include "AcnaBrandTheme.h"
 
 namespace simulacra::theme
 {
 
-inline const juce::Colour background    { 0xff0b0b0c };
-inline const juce::Colour backgroundLow { 0xff070709 };
-inline const juce::Colour panel         { 0xff141416 };
-inline const juce::Colour panelDeep     { 0xff101012 };
-inline const juce::Colour panelTop      { 0xff18181b };
-inline const juce::Colour edge          { 0xff26262b };
-inline const juce::Colour edgeBright    { 0xff3c3c44 };
-inline const juce::Colour text          { 0xffe9e6e0 };
-inline const juce::Colour muted         { 0xff8c8c95 };
-inline const juce::Colour faint         { 0xff56565e };
+inline  juce::Colour background    { 0xff0b0b0c };
+inline  juce::Colour backgroundLow { 0xff070709 };
+inline  juce::Colour panel         { 0xff141416 };
+inline  juce::Colour panelDeep     { 0xff101012 };
+inline  juce::Colour panelTop      { 0xff18181b };
+inline  juce::Colour edge          { 0xff26262b };
+inline  juce::Colour edgeBright    { 0xff3c3c44 };
+inline  juce::Colour text          { 0xffe9e6e0 };
+inline  juce::Colour muted         { 0xff8c8c95 };
+inline  juce::Colour faint         { 0xff56565e };
 inline const juce::Colour accent        { 0xffe0662e };
 inline const juce::Colour accentSoft    { 0xffb9521f };
 inline const juce::Colour green         { 0xff57b894 };
@@ -116,4 +117,30 @@ inline void drawGrip (juce::Graphics& g, juce::Rectangle<float> area)
     }
 }
 
+
+inline void refreshBrandPalette()
+{
+    const auto& p = acna::brandtheme::palette();
+    background = p.background;
+    backgroundLow = p.backgroundAlt;
+    panel = p.surface;
+    panelDeep = p.backgroundAlt;
+    panelTop = p.surfaceAlt;
+    edge = p.border;
+    edgeBright = p.borderStrong;
+    text = p.text;
+    muted = p.textMuted;
+    faint = p.textFaint;
+}
+
+inline struct BrandThemeInit
+{
+    BrandThemeInit()
+    {
+        acna::brandtheme::initProduct (acna::brandtheme::Product::Simulacra);
+        refreshBrandPalette();
+        acna::brandtheme::addListener ([] { refreshBrandPalette(); });
+    }
+} brandThemeInit;
 } // namespace simulacra::theme
+

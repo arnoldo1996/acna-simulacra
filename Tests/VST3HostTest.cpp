@@ -33,7 +33,7 @@ int main (int argc, char** argv)
     const auto pluginFile = argc > 1
                                 ? juce::File::getCurrentWorkingDirectory().getChildFile (argv[1])
                                 : juce::File::getCurrentWorkingDirectory()
-                                      .getChildFile ("build/SIMULACRA_artefacts/Release/VST3/SIMULACRA.vst3");
+                                      .getChildFile ("build/SIMULACRA_artefacts/Release/VST3/ACNA SIMULACRA.vst3");
 
     check (pluginFile.exists(), "VST3 bundle exists");
 
@@ -50,7 +50,7 @@ int main (int argc, char** argv)
             if (descriptions.isEmpty())
                 format->findAllTypesForFile (
                     descriptions,
-                    pluginFile.getChildFile ("Contents/x86_64-win/SIMULACRA.vst3").getFullPathName());
+                    pluginFile.getChildFile ("Contents/x86_64-win/ACNA SIMULACRA.vst3").getFullPathName());
         }
     }
 

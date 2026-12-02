@@ -41,12 +41,14 @@ set(SIMULACRA_UI_SOURCES
 )
 
 juce_add_plugin(SIMULACRA
-    COMPANY_NAME "ACNA AUDIO"
+    COMPANY_NAME "ACNA Audio"
     BUNDLE_ID "audio.acna.simulacra"
     PLUGIN_MANUFACTURER_CODE Acna
-    PLUGIN_CODE Smlc
+    PLUGIN_CODE AcSm
     FORMATS VST3 Standalone
-    PRODUCT_NAME "SIMULACRA"
+    PRODUCT_NAME "ACNA SIMULACRA"
+    PLUGIN_CATEGORY "Fx"
+    VST3_CATEGORIES "Fx"
     DESCRIPTION "Multiband spectral reconstruction and resynthesis engine"
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
@@ -54,7 +56,9 @@ juce_add_plugin(SIMULACRA
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     COPY_PLUGIN_AFTER_BUILD TRUE
-)
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    )
 
 target_sources(SIMULACRA PRIVATE
     Source/PluginProcessor.cpp
